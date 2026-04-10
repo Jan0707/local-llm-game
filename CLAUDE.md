@@ -21,9 +21,10 @@ To run a single test file: `npx vitest run src/__tests__/App.spec.ts`
 ## Architecture
 
 - **Vue 3** with `<script setup>` Composition API throughout
-- **Pinia** for game state (stores in `src/stores/`)
-- **Vue Router** for navigation (configured in `src/router/index.ts`, no routes yet)
-- **Hugging Face Transformers** for local LLM inference — pipeline is loaded client-side, not via API calls
+- **Pinia** for game state (`src/stores/game.ts` — question, response, loading/thinking state)
+- **LLM Service** (`src/services/llm.ts`) — wraps Gemma 4 E2B (`onnx-community/gemma-4-E2B-it-ONNX`) via `Gemma4ForConditionalGeneration` + `AutoProcessor`, runs client-side on WebGPU with q4f16 quantization. Exposes `LlmService` interface + `createLlmService()` factory for testability.
+- **Components**: `GameBoard.vue` (input + response), `ModelLoader.vue` (download progress bar), `DebugPanel.vue` (hidden by default, triple-tap title to toggle)
+- **Vue Router** configured in `src/router/index.ts`, no routes yet
 - Path alias `@/` → `src/`
 
 ## Code Style
