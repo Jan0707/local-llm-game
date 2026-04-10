@@ -1,54 +1,24 @@
-# local-llm-game
+# Local LLM Game
 
-This template should help get you started developing with Vue 3 in Vite.
+## Game idea "Am I ...?"
 
-## Recommended IDE Setup
+In this single player game, the user is dealt a hidden card that holds a personality/character/animal/object.
+The player then gets to ask question (to the game, which knows the contents of the hidden card).
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Using these questions the player must uncover their hidden personality.
+Questions are only valid if they could be answered with "yes" or "no".
 
-## Recommended Browser Setup
+Valid questions could be
+* "Am I a famous person?"
+* "Do I consume fuel?"
+* "Have I been in the news?"
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+Invalid questions would be
+* "How many legs do I have?" (Answer requires a number)
+* "Who are my parents/inventors/discoverers?" (Answer requires a name or persons)
+* "How long have I been around for?" (Answer requires a timeframe or date)
 
-## Type Support for `.vue` Imports in TS
+The game then answers these questions with either "yes" or "no" - or it might say that it simply does not know.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+Once the player has guessed their secret personality, the score is determined by the number of questions necessary to find the answer.
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
