@@ -1,11 +1,17 @@
 import { describe, it, expect } from 'vitest'
+import { buildGamePrompt } from '@/stores/game'
 
-import { mount } from '@vue/test-utils'
-import App from '../App.vue'
+describe('buildGamePrompt', () => {
+  it('includes the secret identity and question', () => {
+    const prompt = buildGamePrompt('Albert Einstein', 'Am I a scientist?')
+    expect(prompt).toContain('Albert Einstein')
+    expect(prompt).toContain('Am I a scientist?')
+  })
 
-describe('App', () => {
-  it('mounts renders properly', () => {
-    const wrapper = mount(App)
-    expect(wrapper.text()).toContain('You did it!')
+  it('includes game rules', () => {
+    const prompt = buildGamePrompt('Marie Curie', 'Am I alive?')
+    expect(prompt).toContain('That is not a valid question!')
+    expect(prompt).toContain('Yes')
+    expect(prompt).toContain('No')
   })
 })
